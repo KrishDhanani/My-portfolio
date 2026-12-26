@@ -354,5 +354,7 @@ body.exploring .digital-person{display:block;animation:person-appear .8s ease bo
 .live-pending{color:#777f79;cursor:default;user-select:none}
 .digital-person{pointer-events:auto;cursor:pointer}
 .digital-person::after{content:"CLICK TO KNOW ME";position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:6px 9px;border:1px solid #65e4d177;border-radius:20px;background:#111426d9;color:#b8fff0;font:700 9px var(--mono);letter-spacing:1px;white-space:nowrap;box-shadow:0 4px 16px #0006}
+.avatar-cv-download{position:absolute;z-index:3;left:50%;bottom:-43px;transform:translateX(-50%);padding:8px 13px;border:1px solid #8e85e9;border-radius:20px;background:#13172beF;color:#fff;font:700 10px var(--mono);letter-spacing:.7px;white-space:nowrap;box-shadow:0 5px 18px #0008;pointer-events:auto}
+.avatar-cv-download:hover{background:#272442;border-color:#65e4d1;color:#b8fff0}
 .digital-person:focus-visible{outline:2px solid #65e4d1;outline-offset:8px;border-radius:20px}
 .digital-person:hover{filter:drop-shadow(0 10px 24px #020617aa) drop-shadow(0 0 12px #9a8aff88)}
