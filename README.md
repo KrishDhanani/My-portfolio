@@ -1,19 +1,37 @@
-# Krish Dhanani Portfolio
+# Krish Dhanani — Portfolio
 
-A static, responsive portfolio with an animated neural sphere, project filters, case study dialogs, journey timeline and competition section.
+A responsive, static portfolio for my AI engineering, backend, and computer vision work. It features an interactive neural orb, project case studies, a journey timeline, skills, competitions, and a 3D avatar. Clicking the avatar in the expanded network opens the About Me panel.
 
 ## Run locally
 
-Run `python3 -m http.server 8000` from this folder and visit http://localhost:8000. The 3D avatar uses JavaScript modules, so open it through the local server.
+Serve this folder over HTTP so the JavaScript modules and avatar model can load:
 
-The rigged avatar is loaded from `avatar.glb`. It needs a `Head` bone (and optionally a `Neck` bone) for gaze tracking. If the model fails to load, only the ring appears and the error is logged in the browser console.
+```bash
+python3 -m http.server 8000
+```
 
-## Add content
+Then open <http://localhost:8000>.
 
-Edit content.js. Copy an existing object in the projects array and change its name, category, code, description, stack, details and date. An optional url field adds a project link to its case study. Categories and filter buttons update automatically. Add competitions and journey entries in their respective arrays.
+## Update content
 
-Replace Krish-Dhanani-CV.pdf when your CV changes. The current CV contains personal contact details, including a street address. Review it before publishing.
+Edit `content.js`:
 
-## Publish
+- Add or update projects in `projects`. Each project can have `image`, `gallery`, `url` (source link), and `liveUrl` (deployed demo link) fields. Set `liveUrl` when a project is live; empty values show “Live demo · coming soon.”
+- Add entries to `journey`, `skills`, and `competitions` in their matching arrays.
+- Project preview art and category filters are generated from the project data.
 
-Upload the contents of this folder to any static hosting service, such as GitHub Pages or Cloudflare Pages. No build step is required.
+The About Me text is in `app.js` in `showAbout()`.
+
+## Avatar and Three.js
+
+`avatar3d.js` creates the Three.js scene and loads `avatar.glb` through `avatar.js`. The avatar is clickable to open About Me and tracks the open project card with its head. Three.js and the GLTF loader modules are vendored under `vendor/` so the site does not need a build step or a CDN connection.
+
+## Publish with GitHub Pages
+
+1. Push the contents of this folder to a GitHub repository.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose the `main` branch and `/(root)`, then save.
+5. Open the published URL shown on the Pages settings screen.
+
+This is a static site: it has no build command. The CV is linked from the page and will be publicly accessible when the site is published; review its contents before deploying.
