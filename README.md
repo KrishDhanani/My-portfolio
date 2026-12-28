@@ -1,37 +1,25 @@
 # Krish Dhanani — Portfolio
 
-A responsive, static portfolio for my AI engineering, backend, and computer vision work. It features an interactive neural orb, project case studies, a journey timeline, skills, competitions, and a 3D avatar. Clicking the avatar in the expanded network opens the About Me panel.
+A responsive, static portfolio for AI engineering and backend work. The homepage has a portrait-led landing, bottom-up entrance motion, scroll reveals, an orange dot cursor on desktop, and project case-study dialogs. Motion respects reduced-motion preferences.
 
 ## Run locally
 
-Serve this folder over HTTP so the JavaScript modules and avatar model can load:
-
 ```bash
-python3 -m http.server 8000
+python3 build_site.py --serve
 ```
 
-Then open <http://localhost:8000>.
+Open <http://localhost:8000>. The script builds the site into `dist/` before serving it. Restart it after changing files. A plain `python3 -m http.server 8000` preview also works: the page reads that server’s `cv/` directory listing and finds the single PDF.
+
+## Update the CV
+
+Keep exactly **one PDF** in [`cv/`](cv/). Its filename can be anything. To replace the CV, remove the old PDF and add the new one there. `build_site.py` copies that file to `dist/cv/current.pdf`, which is the stable URL used by every CV link. The build stops with a clear error if the folder contains zero or multiple PDFs.
 
 ## Update content
 
-Edit `content.js`:
-
-- Add or update projects in `projects`. Each project can have `image`, `gallery`, `url` (source link), and `liveUrl` (deployed demo link) fields. Set `liveUrl` when a project is live; empty values show “Live demo · coming soon.”
-- Add entries to `journey`, `skills`, and `competitions` in their matching arrays.
-- Project preview art and category filters are generated from the project data.
-
-The About Me text is in `app.js` in `showAbout()`.
-
-## Avatar and Three.js
-
-`avatar3d.js` creates the Three.js scene and loads `avatar.glb` through `avatar.js`. The avatar is clickable to open About Me and tracks the open project card with its head. Three.js and the GLTF loader modules are vendored under `vendor/` so the site does not need a build step or a CDN connection.
+Edit `content.js` for projects, skills, and the journey timeline. Project cards and case studies render from the `projects` array. The introductory and About text is in `index.html`.
 
 ## Publish with GitHub Pages
 
-1. Push the contents of this folder to a GitHub repository.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose the `main` branch and `/(root)`, then save.
-5. Open the published URL shown on the Pages settings screen.
+In the repository, select **Settings → Pages → Build and deployment → Source: GitHub Actions** once. The workflow in `.github/workflows/pages.yml` builds and publishes the site on each push to `main`. Future CV updates need only the PDF swap in `cv/` and a push. Review the included CV before publishing it publicly.
 
-This is a static site: it has no build command. The CV is linked from the page and will be publicly accessible when the site is published; review its contents before deploying.
+The landing clock and displayed year use the Europe/Berlin timezone and refresh while the page is open.
